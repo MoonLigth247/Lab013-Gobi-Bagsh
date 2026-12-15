@@ -1,0 +1,87 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/debain13/Lab013-Gobi-Bagsh/starter/starter
+configfile: pyproject.toml
+plugins: cov-7.1.0, hypothesis-6.170.36, platformdirs-4.14.10
+collected 83 items
+
+tests_ai1/test_calc.py ................................................. [ 59%]
+...........................FFFFF..                                       [100%]
+
+=================================== FAILURES ===================================
+_________________ test_total_score_lab_above_40_raises[40.01] __________________
+
+lab = 40.01
+
+    @pytest.mark.parametrize("lab", [40.01, 41, 45, 50])
+    def test_total_score_lab_above_40_raises(lab):
+        # SPEC: lab 0-40. Lab=41..50 uyd ValueError garch, 100-aas ihgui baih ystoi.
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:137: Failed
+___________________ test_total_score_lab_above_40_raises[41] ___________________
+
+lab = 41
+
+    @pytest.mark.parametrize("lab", [40.01, 41, 45, 50])
+    def test_total_score_lab_above_40_raises(lab):
+        # SPEC: lab 0-40. Lab=41..50 uyd ValueError garch, 100-aas ihgui baih ystoi.
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:137: Failed
+___________________ test_total_score_lab_above_40_raises[45] ___________________
+
+lab = 45
+
+    @pytest.mark.parametrize("lab", [40.01, 41, 45, 50])
+    def test_total_score_lab_above_40_raises(lab):
+        # SPEC: lab 0-40. Lab=41..50 uyd ValueError garch, 100-aas ihgui baih ystoi.
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:137: Failed
+___________________ test_total_score_lab_above_40_raises[50] ___________________
+
+lab = 50
+
+    @pytest.mark.parametrize("lab", [40.01, 41, 45, 50])
+    def test_total_score_lab_above_40_raises(lab):
+        # SPEC: lab 0-40. Lab=41..50 uyd ValueError garch, 100-aas ihgui baih ystoi.
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:137: Failed
+______________________ test_total_score_never_exceeds_100 ______________________
+
+    def test_total_score_never_exceeds_100():
+        # Spec: butsaah utga URGELJ 0-100.
+        for lab in (0, 20, 40, 40.0):
+            r = total_score(10, lab, 10, 10, 30)
+            assert 0 <= r <= 100
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:146: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai1-after.json
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_lab_above_40_raises[40.01] - ...
+FAILED tests_ai1/test_calc.py::test_total_score_lab_above_40_raises[41] - Fai...
+FAILED tests_ai1/test_calc.py::test_total_score_lab_above_40_raises[45] - Fai...
+FAILED tests_ai1/test_calc.py::test_total_score_lab_above_40_raises[50] - Fai...
+FAILED tests_ai1/test_calc.py::test_total_score_never_exceeds_100 - Failed: D...
+========================= 5 failed, 78 passed in 0.25s =========================

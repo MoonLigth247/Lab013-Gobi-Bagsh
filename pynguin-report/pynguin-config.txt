@@ -41,7 +41,7 @@
  'faker_string_weight=0.3, fandango_string_weight=0.4, '
  'fandango_faker_string_weight=0.0, token_assembly_probability=0.2, '
  'max_assembled_tokens=4), '
- 'seeding=SeedingConfiguration(seed=1797254850874517617, '
+ 'seeding=SeedingConfiguration(seed=1797338209677621965, '
  'constant_seeding=True, initial_population_seeding=False, '
  "initial_population_data='', seeded_testcases_reuse_probability=0.9, "
  'initial_population_mutations=0, dynamic_constant_seeding=True, '

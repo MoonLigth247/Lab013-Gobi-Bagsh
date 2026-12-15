@@ -1,0 +1,87 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/debain13/Lab013-Gobi-Bagsh/starter/starter
+configfile: pyproject.toml
+plugins: cov-7.1.0, hypothesis-6.170.36, platformdirs-4.14.10
+collected 81 items
+
+tests_ai2/test_calc.py .............................F................... [ 60%]
+......................F.........                                         [100%]
+
+=================================== FAILURES ===================================
+______________ test_gpa_valid_and_repeating_decimals[scores3-3.0] ______________
+
+scores = [60, 70, 80, 90, 100], expected_gpa = 3.0
+
+    @pytest.mark.parametrize(
+        ("scores", "expected_gpa"),
+        [
+            ([100], 4.0),
+            ([0], 0.0),
+            ([95, 85, 75, 65, 50], 2.0),
+            ([60, 70, 80, 90, 100], 3.0),
+            # Edge case: төгсгөлгүй / олон оронтой бутархай голч
+            ([90, 80, 90], pytest.approx((4 + 3 + 4) / 3)),
+            ([95, 85, 85], pytest.approx((4 + 3 + 3) / 3)),
+            ([90, 70, 50], pytest.approx((4 + 2 + 0) / 3)),
+            ([92, 82, 72, 62], 2.5),
+        ],
+    )
+    def test_gpa_valid_and_repeating_decimals(scores, expected_gpa):
+>       assert gpa(scores) == pytest.approx(expected_gpa)
+E       assert 2.8 == 3.0 ± 3.0e-06
+E         
+E         comparison failed
+E         Obtained: 2.8
+E         Expected: 3.0 ± 3.0e-06
+
+tests_ai2/test_calc.py:73: AssertionError
+_____ test_total_score_out_of_range_and_multi_invalid_raises[5-41-5-5-15] ______
+
+att = 5, lab = 41, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        ("att", "lab", "quiz1", "quiz2", "exam"),
+        [
+            # Ирц (0-10) гадуур
+            (-1, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+            # Лаб (0-40) гадуур
+            (5, -1, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 51, 5, 5, 15),
+            # Сорил 1 (0-10) гадуур
+            (5, 20, -1, 5, 15),
+            (5, 20, 11, 5, 15),
+            # Сорил 2 (0-10) гадуур
+            (5, 20, 5, -1, 15),
+            (5, 20, 5, 11, 15),
+            # Шалгалт (0-30) гадуур
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+            # Edge case: нэгээс олон бүрэлдэхүүн хэсэг давхар зааг давсан тохиолдлууд
+            (-1, 45, 12, -2, 35),
+            (15, -5, 11, 11, 40),
+        ],
+    )
+    def test_total_score_out_of_range_and_multi_invalid_raises(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:195: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-after.json
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_gpa_valid_and_repeating_decimals[scores3-3.0]
+FAILED tests_ai2/test_calc.py::test_total_score_out_of_range_and_multi_invalid_raises[5-41-5-5-15]
+========================= 2 failed, 79 passed in 0.21s =========================
