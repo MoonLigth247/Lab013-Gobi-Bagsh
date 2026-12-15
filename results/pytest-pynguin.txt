@@ -3,17 +3,17 @@ platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
 rootdir: /home/debain13/Lab013-Gobi-Bagsh/starter/starter
 configfile: pyproject.toml
 plugins: cov-7.1.0, hypothesis-6.170.36, platformdirs-4.14.10
-collected 26 items
+collected 25 items
 
-tests_pynguin/test_calc.py ..........x...............                    [100%]
+tests_pynguin/test_calc.py .............x...........                     [100%]
 
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.13.5-final-0 ________________
 
 Name      Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------
-calc.py      39      1     30      1    97%   53
+calc.py      39      2     30      2    94%   51, 53
 -----------------------------------------------------
-TOTAL        39      1     30      1    97%
+TOTAL        39      2     30      2    94%
 Coverage JSON written to file results/cov-pynguin.json
-======================== 25 passed, 1 xfailed in 0.59s =========================
+======================== 24 passed, 1 xfailed in 0.17s =========================
