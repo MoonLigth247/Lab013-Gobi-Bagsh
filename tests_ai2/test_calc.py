@@ -181,6 +181,7 @@ def test_total_score_valid_boundaries(att, lab, quiz1, quiz2, exam, expected_tot
         # Лаб (0-40) гадуур
         (5, -1, 5, 5, 15),
         pytest.param(5, 41, 5, 5, 15, marks=_LAB_BUG),
+        pytest.param(5, 50, 5, 5, 15, marks=_LAB_BUG),
         (5, 51, 5, 5, 15),
         # Сорил 1 (0-10) гадуур
         (5, 20, -1, 5, 15),

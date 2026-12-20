@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /workspace/scratch/fbe5ade56a6e/lab13
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0, cov-7.1.0, hypothesis-6.170.36
+collected 1 item
+
+tests_pynguin/test_calc.py F                                             [100%]
+
+=================================== FAILURES ===================================
+____________________________________ test_9 ____________________________________
+
+    @pytest.mark.xfail(strict=True)
+    def test_9():
+        var_17 = calc_.gpa(scores=(False,))
+        assert var_17 == pytest.approx(0.0, abs=0.01, rel=0.01)
+        var_20 = calc_.scholarship
+>       calc_.total_score(
+            att=var_20, lab=var_20, quiz1=var_20, quiz2=-852, exam=["*.(qY\r:X?"]
+        )
+
+tests_pynguin/test_calc.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+att = <function scholarship at 0x7f175af5d8a0>
+lab = <function scholarship at 0x7f175af5d8a0>
+quiz1 = <function scholarship at 0x7f175af5d8a0>, quiz2 = -852
+exam = ['*.(qY\r:X?']
+
+    def total_score(att, lab, quiz1, quiz2, exam):
+>       if att < 0 or att > 10:
+           ^^^^^^^
+E       TypeError: '<' not supported between instances of 'function' and 'int'
+
+calc.py:60: TypeError
+=========================== short test summary info ============================
+FAILED tests_pynguin/test_calc.py::test_9 - TypeError: '<' not supported betw...
+============================== 1 failed in 0.17s ===============================

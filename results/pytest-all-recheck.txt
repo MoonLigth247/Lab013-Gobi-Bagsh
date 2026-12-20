@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /workspace/scratch/fbe5ade56a6e/lab13
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0, cov-7.1.0, hypothesis-6.170.36
+collected 203 items
+
+tests_pynguin/test_calc.py .........x................                    [ 12%]
+tests_hypothesis/test_properties.py ...........x                         [ 18%]
+tests_ai1/test_calc.py ................................................. [ 42%]
+...........................xxxxx..                                       [ 59%]
+tests_ai2/test_calc.py ................................................. [ 83%]
+......................xx.........                                        [100%]
+
+======================== 194 passed, 9 xfailed in 1.21s ========================
